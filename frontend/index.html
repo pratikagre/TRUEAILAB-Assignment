@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talk-a-Tive | RAG Chat Assistant</title>
+    <!-- Modern Premium Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Neon Ambient Glows -->
+        <div class="glow-sphere glow-1"></div>
+        <div class="glow-sphere glow-2"></div>
+
+        <!-- Left Sidebar: Auth & Knowledge Base Explorer -->
+        <aside class="sidebar glass" id="app-sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-brain-circuit"></i></span>
+                    <span class="logo-text">Talk-a-Tive <span class="badge">RAG</span></span>
+                </div>
+                <button class="toggle-sidebar-btn" id="toggle-sidebar" aria-label="Toggle Sidebar">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+
+            <!-- Profile / Authentication Module (JWT Auth Bonus) -->
+            <div class="sidebar-section auth-section">
+                <div class="auth-logged-out" id="auth-logged-out-view">
+                    <h3>Secure Account</h3>
+                    <p class="section-desc">Unlock persistent chat history and exclusive SaaS management features.</p>
+                    
+                    <div class="auth-tabs">
+                        <button class="tab-btn active" id="tab-login-btn">Login</button>
+                        <button class="tab-btn" id="tab-register-btn">Register</button>
+                    </div>
+
+                    <form class="auth-form" id="auth-form" autocomplete="off">
+                        <div class="input-group">
+                            <span class="input-icon"><i class="fa-solid fa-user"></i></span>
+                            <input type="text" id="auth-username" placeholder="Username" required minlength="3">
+                        </div>
+                        <div class="input-group">
+                            <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
+                            <input type="password" id="auth-password" placeholder="Password" required minlength="6">
+                        </div>
+                        <button type="submit" class="auth-submit-btn" id="auth-submit-btn">
+                            <span id="auth-btn-text">Access Chat</span>
+                            <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                        </button>
+                    </form>
+                    <div class="auth-error-msg" id="auth-error-msg"></div>
+                </div>
+
+                <div class="auth-logged-in hidden" id="auth-logged-in-view">
+                    <div class="user-card">
+                        <div class="user-avatar">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+                        <div class="user-info">
+                            <h4 id="user-display-name">Username</h4>
+                            <span class="user-role">Premium Member</span>
+                        </div>
+                    </div>
+                    <button class="logout-btn" id="logout-button">
+                        <span>Log Out</span>
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Knowledge Base Explorer (Shows docs in docs.json) -->
+            <div class="sidebar-section kb-section">
+                <h3><i class="fa-solid fa-book-bookmark"></i> Knowledge Base</h3>
+                <p class="section-desc">The assistant is grounded to only answer from these topics:</p>
+                
+                <div class="kb-list" id="kb-list">
+                    <div class="kb-item"><i class="fa-solid fa-key"></i> Resetting Password</div>
+                    <div class="kb-item"><i class="fa-solid fa-user-minus"></i> Account Deletion & Export</div>
+                    <div class="kb-item"><i class="fa-solid fa-bell"></i> Workspace Notifications</div>
+                    <div class="kb-item"><i class="fa-solid fa-hashtag"></i> Channels & DMs</div>
+                    <div class="kb-item"><i class="fa-solid fa-keyboard"></i> Keyboard Shortcuts</div>
+                    <div class="kb-item"><i class="fa-solid fa-credit-card"></i> Billing & Subscriptions</div>
+                    <div class="kb-item"><i class="fa-solid fa-circle-nodes"></i> Slack/Teams Sync</div>
+                    <div class="fa-solid fa-video-slash kb-item"> Voice & Call Quality</div>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <span class="status-indicator online"></span>
+                    <span id="system-status-text">Backend: Connected</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <!-- Top Navbar -->
+            <header class="navbar glass">
+                <div class="nav-left">
+                    <button class="open-sidebar-btn" id="open-sidebar" aria-label="Open Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="chat-title-container">
+                        <h1>Grounded GenAI Support</h1>
+                        <p class="subtitle">Equipped with semantic Retrieval-Augmented Generation</p>
+                    </div>
+                </div>
+                
+                <div class="nav-right">
+                    <!-- Session & History Actions -->
+                    <button class="new-chat-btn" id="new-chat-button" title="Start a fresh conversation and clear session context">
+                        <i class="fa-solid fa-rotate"></i>
+                        <span>New Chat</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Message Feed -->
+            <section class="messages-container" id="messages-display">
+                <!-- Welcome Card (Displayed when chat is empty) -->
+                <div class="welcome-container" id="welcome-container">
+                    <div class="welcome-card glass">
+                        <div class="welcome-icon"><i class="fa-solid fa-bolt-lightning"></i></div>
+                        <h2>Talk-a-Tive Assistant</h2>
+                        <p>Ask anything about resetting passwords, billing, integrations, and calls! Your queries are matched semantically against our official documents and answered securely with zero hallucination.</p>
+                        
+                        <div class="quick-starts">
+                            <h4>Try a Sample Question:</h4>
+                            <div class="query-chips">
+                                <button class="query-chip" data-query="How can I reset my password?">
+                                    <i class="fa-solid fa-key"></i> Reset Password
+                                </button>
+                                <button class="query-chip" data-query="How do I delete my account and download my logs?">
+                                    <i class="fa-solid fa-user-minus"></i> Account Deletion
+                                </button>
+                                <button class="query-chip" data-query="What subscription plans do you offer and what is in Pro?">
+                                    <i class="fa-solid fa-credit-card"></i> Billing Plans
+                                </button>
+                                <button class="query-chip" data-query="Can I sync my messages with Slack or MS Teams?">
+                                    <i class="fa-solid fa-circle-nodes"></i> Slack/Teams Sync
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div class="typing-loader hidden" id="typing-loader">
+                <div class="loader-avatar"><i class="fa-solid fa-robot"></i></div>
+                <div class="loader-bubble glass">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+
+            <!-- Footer Message Input Area -->
+            <footer class="input-area glass">
+                <div class="quick-suggest hidden" id="suggest-bar">
+                    <!-- Dynamic suggested topics based on context can load here -->
+                </div>
+                <form class="chat-form" id="chat-form">
+                    <input 
+                        type="text" 
+                        id="user-input" 
+                        placeholder="Type your question here (e.g., 'How can I change notification settings?')..." 
+                        required 
+                        autocomplete="off"
+                        maxlength="500"
+                    >
+                    <button type="submit" class="send-btn" id="send-button" aria-label="Send Message">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+                <div class="input-footer">
+                    <span>Grounded solely in internal knowledge base documents. Similarity Threshold: 70%.</span>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Notification Toasts -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="app.js"></script>
+</body>
+</html>

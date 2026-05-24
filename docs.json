@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Resetting Password and Account Security",
+    "content": "To reset your password on Talk-a-Tive, navigate to Settings > Security and click on the 'Change Password' button. You will be prompted to enter your current password followed by your new password. Passwords must be at least 12 characters long and contain a mix of uppercase letters, numbers, and special characters. If you have forgotten your password and cannot log in, click the 'Forgot Password' link on the sign-in page. Enter your registered email address, and we will send you a secure password reset link valid for 24 hours. For enhanced account security, we highly recommend enabling Two-Factor Authentication (2FA) in Settings > Security > Multi-Factor Settings using Google Authenticator or Authy."
+  },
+  {
+    "title": "Account Deletion and Data Export",
+    "content": "Users can permanently delete their account from Settings > Account Settings > Danger Zone. Deleting your account is permanent and will instantly remove all your workspaces, personal chats, and settings from our live database. This action cannot be undone. Before deleting your account, you can export your data by going to Settings > Account Settings > Export Data. This option allows you to download a complete ZIP file containing your chat logs, shared files, and direct messages in JSON format. Once you confirm deletion by entering your password and a verification code sent to your email, the account deletion request is processed. Your billing subscription will be automatically canceled immediately upon deletion."
+  },
+  {
+    "title": "Customizing Workspace Notifications",
+    "content": "You can manage how and when you receive notifications on Talk-a-Tive from your Profile > Preferences > Notifications page. Under Global Notifications, you can choose to receive alerts for 'All Messages', 'Mentions Only' (for @username or @here/@channel), or 'Nothing'. To avoid distractions, you can customize DND (Do Not Disturb) schedules. When DND is active, all sound effects and desktop banners are silenced, and your status icon will display a red moon badge. You can also configure channel-specific overrides: right-click any channel in your sidebar, select 'Notification Settings', and configure rules that differ from your global preferences. Email digests of missed messages can be set to hourly, daily, or completely disabled."
+  },
+  {
+    "title": "Organizing Channels and Direct Messages",
+    "content": "Talk-a-Tive organizes chats into Channels (for group collaboration) and Direct Messages (for 1-on-1 chats). To create a new channel, click the '+' icon next to 'Channels' in the sidebar. You can set the channel to be Public (accessible to anyone in the workspace) or Private (invite-only). To invite team members, click the 'Invite Members' button at the top-right corner of the channel view. Use the '#channel-name' format to reference other channels in chat, and '@username' to mention specific team members. You can organize your sidebar by grouping channels into custom Sections. Right-click the sidebar, click 'Create Section', name it (e.g., 'Project Alpha'), and drag and drop channels into it to keep your sidebar tidy."
+  },
+  {
+    "title": "Keyboard Shortcuts for Power Users",
+    "content": "Boost your productivity with Talk-a-Tive's keyboard shortcuts. Open the shortcut panel anytime by pressing Ctrl + / (Windows) or Cmd + / (macOS). Popular shortcuts include: Ctrl + K (or Cmd + K) to open the Quick Switcher, allowing you to instantly search and jump to any channel or direct message by typing its name. Use Esc to mark all unread messages in the current channel as read. Press Alt + Up/Down arrow to scroll through active channels. Press Ctrl + F to search inside the current conversation. Press Ctrl + Shift + A to open your unread mentions list. If you want to edit your last sent message, simply press the Up Arrow key while focused on the text input box."
+  },
+  {
+    "title": "Billing, Invoices, and Subscription Plans",
+    "content": "Talk-a-Tive offers three subscription plans: Free, Pro ($8/user/month billed monthly or $6/user/month billed annually), and Enterprise (custom pricing). Workspace creators can manage billing under Settings > Workspace Settings > Billing. Here, you can upgrade your plan, update credit card details, or view and download past PDF invoices. Our Pro plan unlocks unlimited chat history, screen sharing, custom emojis, and 50GB storage per user. Free workspaces are limited to a 90-day search history and 5GB storage. If a payment fails, we allow a 14-day grace period during which you can update payment methods before the workspace is temporarily locked. Subscriptions can be canceled at any time, reverting the workspace to the Free plan at the end of the current billing cycle."
+  },
+  {
+    "title": "Setting up Slack and MS Teams Integrations",
+    "content": "Integrate Talk-a-Tive with external tools via Settings > Integrations. To sync channels with Slack or Microsoft Teams, select your target platform and click 'Add Integration'. You will be redirected to the provider's OAuth page to grant permissions. Once connected, you can set up cross-platform sync channels where messages sent in Talk-a-Tive appear in Slack/Teams and vice-versa. We also support Incoming Webhooks: navigate to Settings > Integrations > Webhooks, create a webhook, and copy the unique URL. You can send JSON payloads to this URL to trigger automated messages in specific channels. Standard schema: { 'text': 'Your message here', 'username': 'Bot Name' }. We recommend using HTTPS for security."
+  },
+  {
+    "title": "Troubleshooting Audio and Video Calls",
+    "content": "If you experience issues during voice or video calls on Talk-a-Tive, verify your microphone and camera settings. Click the gear icon in the active call interface or go to Profile > Preferences > Voice & Video. Ensure the correct hardware devices are selected from the dropdown menus. If others cannot hear or see you, check your operating system permissions: on Windows, go to Settings > Privacy > Microphone/Camera and verify that Talk-a-Tive is allowed access. Connection problems are often resolved by switching from UDP to TCP mode in preferences or disabling VPNs. We require a minimum internet speed of 2 Mbps upload/download for stable 1-on-1 video calls, and 10 Mbps for group video calls with screen sharing."
+  }
+]
